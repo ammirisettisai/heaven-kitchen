@@ -7,10 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <style>
     :root {
       --green-deep: #1B3022;
+      --green-forest: #26402E;
       --green-sage: #4A6653;
       --ivory-bg: #F9F6F0;
       --cream-soft: #EFE9DD;
@@ -19,7 +19,7 @@
       --gold-light: #D8B878;
       --text-dark: #1A241E;
       --text-muted: #55635A;
-      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-page: cubic-bezier(0.22, 1, 0.36, 1);
       --font-serif: 'Cormorant Garamond', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -46,39 +46,40 @@
 
     .navbar {
       position: sticky; top: 0; z-index: 100;
-      background: rgba(27, 48, 34, 0.92); backdrop-filter: blur(14px);
+      background: rgba(27, 48, 34, 0.94); backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(197, 160, 89, 0.25); padding: 1rem 0; color: var(--ivory-bg);
     }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
-    .brand { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; letter-spacing: 0.05em; }
-    .nav-links { display: flex; gap: 2rem; list-style: none; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; }
-    .nav-links a:hover { color: var(--gold-light); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 600; letter-spacing: 0.05em; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1.5rem; list-style: none; font-size: 0.78rem; letter-spacing: 0.13em; text-transform: uppercase; }
+    .nav-links a { padding-bottom: 4px; transition: color 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
 
     .hero {
-      min-height: 72vh; display: flex; align-items: center; justify-content: center; text-align: center;
-      background: linear-gradient(rgba(20, 36, 25, 0.72), rgba(20, 36, 25, 0.85)),
+      min-height: 68vh; display: flex; align-items: center; justify-content: center; text-align: center;
+      background: linear-gradient(rgba(20, 36, 25, 0.72), rgba(20, 36, 25, 0.86)),
                   url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1800&q=80') center/cover;
-      color: var(--ivory-bg); padding: 5rem 1.5rem;
+      color: var(--ivory-bg); padding: 4.5rem 1.5rem;
     }
-    .hero h1 { font-family: var(--font-serif); font-size: clamp(2.8rem, 6vw, 4.8rem); font-weight: 400; line-height: 1.08; max-width: 780px; margin: 0 auto 1.25rem; }
+    .hero h1 { font-family: var(--font-serif); font-size: clamp(2.8rem, 6vw, 4.6rem); font-weight: 400; line-height: 1.08; max-width: 820px; margin: 0 auto 1.2rem; }
     .hero h1 em { font-style: italic; color: var(--gold-light); }
-    .hero p { max-width: 580px; margin: 0 auto 2rem; color: rgba(249, 246, 240, 0.85); }
+    .hero p { max-width: 600px; margin: 0 auto 2rem; color: rgba(249, 246, 240, 0.86); }
     .btn-gold {
       display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 2rem; border-radius: 999px;
       background: var(--gold); color: var(--green-deep); font-size: 0.78rem; font-weight: 600;
-      letter-spacing: 0.16em; text-transform: uppercase; transition: transform 0.35s var(--ease-luxury), background 0.35s;
+      letter-spacing: 0.16em; text-transform: uppercase; transition: transform 0.35s var(--ease-page), background 0.35s;
     }
     .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
 
-    /* Menu Section with GSAP CardSwap */
+    /* Book Page-Turn Dish Menu */
     .menu-section { background: var(--cream-soft); }
-    .menu-header { text-align: center; max-width: 680px; margin: 0 auto 2.25rem; }
+    .menu-header { text-align: center; max-width: 680px; margin: 0 auto 2rem; }
     .menu-header p { color: var(--text-muted); margin-top: 0.85rem; }
 
     .menu-tabs {
       display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem;
-      padding: 0.45rem; background: rgba(253, 251, 247, 0.9); border: 1px solid rgba(197, 160, 89, 0.3);
-      border-radius: 999px; width: fit-content; margin: 0 auto 3.5rem;
+      padding: 0.45rem; background: rgba(253, 251, 247, 0.92); border: 1px solid rgba(197, 160, 89, 0.32);
+      border-radius: 999px; width: fit-content; margin: 0 auto 3rem;
     }
     .menu-tab {
       padding: 0.6rem 1.35rem; border-radius: 999px; font-size: 0.78rem; font-weight: 500;
@@ -86,146 +87,429 @@
     }
     .menu-tab.active { background: var(--green-deep); color: var(--ivory-bg); }
 
-    .menu-layout {
-      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 3.5rem; align-items: center;
+    .book-stage {
+      perspective: 2200px;
+      max-width: 1020px;
+      margin: 0 auto;
     }
 
-    .spotlight-card {
-      background: var(--cream-card); border: 1px solid rgba(197, 160, 89, 0.32);
-      border-radius: 24px; padding: 2.25rem; box-shadow: 0 20px 48px rgba(27, 48, 34, 0.08);
+    .menu-book {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #223829;
+      padding: 16px;
+      border-radius: 22px;
+      box-shadow: 0 30px 70px rgba(18, 32, 22, 0.24), inset 0 0 0 1px rgba(197, 160, 89, 0.35);
+      transform-style: preserve-3d;
     }
-    .spotlight-tag { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
-    .spotlight-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0.6rem 0 1rem; }
-    .spotlight-title { font-family: var(--font-serif); font-size: 2.15rem; font-weight: 600; color: var(--green-deep); line-height: 1.15; }
-    .spotlight-price { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 600; color: var(--gold); }
-    .spotlight-desc { color: var(--text-muted); margin-bottom: 1.5rem; }
-    .spotlight-meta {
-      padding-top: 1rem; border-top: 1px solid rgba(27, 48, 34, 0.1);
-      display: flex; justify-content: space-between; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-sage);
-    }
-    .replay-btn {
-      margin-top: 1.25rem; padding: 0.7rem 1.4rem; border-radius: 999px;
-      border: 1px solid rgba(27, 48, 34, 0.25); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-deep);
-    }
-    .replay-btn:hover { background: var(--green-deep); color: var(--ivory-bg); }
 
-    .card-swap-stage {
-      display: flex; justify-content: center; align-items: center; min-height: 390px;
+    /* Center book spine crease */
+    .menu-book::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      bottom: 16px;
+      left: 50%;
+      width: 24px;
+      transform: translateX(-50%);
+      background: linear-gradient(to right, rgba(0,0,0,0.02), rgba(27,48,34,0.22), rgba(255,255,255,0.25), rgba(27,48,34,0.16), rgba(0,0,0,0.02));
+      pointer-events: none;
+      z-index: 6;
     }
-    .card-swap-perspective {
-      position: relative; width: 390px; height: 310px; perspective: 1200px;
-    }
-    .card-swap-inner {
-      position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
-    }
-    .swap-card {
-      position: absolute; top: 50%; left: 50%; width: 390px; height: 310px;
-      border-radius: 20px; overflow: hidden; border: 1px solid rgba(197, 160, 89, 0.38);
-      background: var(--cream-card); box-shadow: 0 24px 55px rgba(27, 48, 34, 0.18);
-      transform-style: preserve-3d; will-change: transform; backface-visibility: hidden; cursor: pointer;
-    }
-    .swap-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-luxury); }
-    .swap-card:hover img { transform: scale(1.08); }
-    .swap-card-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to top, rgba(19, 34, 24, 0.92) 0%, rgba(19, 34, 24, 0.25) 55%, transparent 100%);
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; color: #F9F6F0;
-    }
-    .swap-card-overlay small { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); }
-    .swap-card-overlay h3 { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 500; line-height: 1.2; }
-    .swap-card-overlay span { font-family: var(--font-serif); font-size: 1.25rem; color: var(--gold-light); margin-top: 0.25rem; }
 
-    @media (max-width: 900px) {
-      .menu-layout { grid-template-columns: 1fr; }
+    .book-page {
+      position: relative;
+      min-height: 450px;
+      background: var(--cream-card);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+    }
+
+    .book-page-left {
+      border-radius: 14px 4px 4px 14px;
+      box-shadow: inset -12px 0 24px rgba(27, 48, 34, 0.08);
+    }
+
+    .book-page-right {
+      border-radius: 4px 14px 14px 4px;
+      padding: 2.5rem 2.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: inset 12px 0 24px rgba(27, 48, 34, 0.08);
+    }
+
+    .dish-photo-frame {
+      width: 100%;
+      height: 100%;
+      min-height: 450px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .dish-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-page);
+    }
+
+    .book-page-left:hover .dish-photo-frame img {
+      transform: scale(1.05);
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.25rem;
+      background: rgba(27, 48, 34, 0.88);
+      color: var(--gold-light);
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+    }
+
+    /* Animated flipping leaf overlay */
+    .turning-leaf {
+      position: absolute;
+      top: 16px;
+      bottom: 16px;
+      left: 50%;
+      width: calc(50% - 16px);
+      background: linear-gradient(to right, #EFE9DD, #FDFBF7 30%, #F5EFE3);
+      border-radius: 4px 14px 14px 4px;
+      box-shadow: 0 18px 40px rgba(15, 28, 20, 0.25);
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      text-align: center;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--green-sage);
+    }
+
+    .turning-leaf.flip-next {
+      opacity: 1;
+      animation: pageTurnForward 0.75s var(--ease-page) forwards;
+    }
+
+    .turning-leaf.flip-prev {
+      opacity: 1;
+      animation: pageTurnBackward 0.75s var(--ease-page) forwards;
+    }
+
+    @keyframes pageTurnForward {
+      0% { transform: rotateY(0deg); box-shadow: 4px 0 18px rgba(0,0,0,0.12); }
+      50% { transform: rotateY(-88deg); box-shadow: 18px 0 32px rgba(0,0,0,0.26); }
+      100% { transform: rotateY(-178deg); opacity: 0; box-shadow: 0 0 0 rgba(0,0,0,0); }
+    }
+
+    @keyframes pageTurnBackward {
+      0% { transform: rotateY(-178deg); opacity: 0.9; }
+      50% { transform: rotateY(-88deg); opacity: 1; box-shadow: 18px 0 32px rgba(0,0,0,0.26); }
+      100% { transform: rotateY(0deg); opacity: 0; }
+    }
+
+    .page-content-fade {
+      animation: pageFadeIn 0.55s var(--ease-page) both;
+    }
+
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .dish-heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px dashed rgba(27, 48, 34, 0.16);
+    }
+
+    .dish-name {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 600;
+      color: var(--green-deep);
+      line-height: 1.15;
+    }
+
+    .dish-price {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .dish-story {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .dish-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-sage);
+      padding-top: 1rem;
+      border-top: 1px solid rgba(27, 48, 34, 0.1);
+    }
+
+    .book-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid rgba(27, 48, 34, 0.1);
+    }
+
+    .page-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.45rem;
+      border-radius: 999px;
+      border: 1px solid var(--green-deep);
+      color: var(--green-deep);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+    }
+
+    .page-btn:hover {
+      background: var(--green-deep);
+      color: var(--ivory-bg);
+    }
+
+    .page-btn.primary {
+      background: var(--green-deep);
+      color: var(--ivory-bg);
+    }
+
+    .page-btn.primary:hover {
+      background: var(--green-forest);
+    }
+
+    .page-indicator {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+    }
+
+    /* Special Pages Showcase Section */
+    .specials-hub { background: var(--ivory-bg); }
+    .specials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+    .special-page-card {
+      background: var(--cream-card); border: 1px solid rgba(197, 160, 89, 0.3); border-radius: 22px;
+      overflow: hidden; display: flex; flex-direction: column; transition: transform 0.45s var(--ease-page), box-shadow 0.45s;
+    }
+    .special-page-card:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(27, 48, 34, 0.12); }
+    .special-page-card img { width: 100%; height: 230px; object-fit: cover; }
+    .special-page-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .special-page-body h3 { font-family: var(--font-serif); font-size: 1.75rem; color: var(--green-deep); margin: 0.35rem 0 0.75rem; }
+    .special-page-body p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .explore-link {
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .explore-link:hover { color: var(--green-deep); }
+
+    @media (max-width: 960px) {
+      .menu-book { grid-template-columns: 1fr; }
+      .menu-book::after, .turning-leaf { display: none; }
+      .book-page-left, .dish-photo-frame { min-height: 290px; border-radius: 14px 14px 4px 4px; }
+      .book-page-right { border-radius: 4px 4px 14px 14px; padding: 1.75rem; }
+      .specials-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
       .nav-links { display: none; }
-    }
-    @media (max-width: 480px) {
-      .card-swap-perspective, .swap-card { width: 300px; height: 260px; }
     }
   </style>
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#" class="brand">Heaven Kitchen</a>
+      <a href="index.html" class="brand">Heaven Kitchen</a>
       <ul class="nav-links">
-        <li><a href="#menu">Signature Menu</a></li>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="tasting-journey.html">7-Course Tasting</a></li>
+        <li><a href="hearth-specials.html">Wood-Fired Hearth</a></li>
+        <li><a href="botanical-elixirs.html">Botanical Elixirs</a></li>
       </ul>
     </div>
   </header>
 
   <section class="hero">
     <div>
-      <span class="eyebrow">Earth to Table â€¢ GSAP CardSwap Menu</span>
-      <h1>Botanical Gastronomy in <em>Living Motion</em></h1>
-      <p>Explore Heaven Kitchenâ€™s seasonal tasting dishes through an interactive depth-perspective card stack.</p>
-      <a href="#menu" class="btn-gold">Explore Signature Menu</a>
+      <span class="eyebrow">Earth to Table • Soulful Gastronomy</span>
+      <h1>Botanical Gastronomy in <em>Every Turned Page</em></h1>
+      <p>Flip through Heaven Kitchen’s illustrated dish book below, or explore our dedicated tasting, wood-fired hearth, and botanical elixir pages.</p>
+      <a href="#menu" class="btn-gold">Open Dish Book</a>
     </div>
   </section>
 
+  <!-- Book Page-Turn Dish Menu -->
   <section class="menu-section" id="menu">
     <div class="container">
       <div class="menu-header">
-        <span class="eyebrow">Seasonal Tasting &amp; Ã€ La Carte</span>
-        <h2 class="section-title">Signature <em>Creations</em></h2>
-        <p>Hover over the stack to pause, click a dish card to focus its tasting notes, or switch categories below.</p>
+        <span class="eyebrow">Illustrated Tasting Book</span>
+        <h2 class="section-title">Signature <em>Dish Pages</em></h2>
+        <p>Turn pages like a menu book to browse dish photography, ingredients, and tasting notes by course.</p>
       </div>
 
       <div class="menu-tabs" id="menuTabs">
-        <button class="menu-tab active" data-category="all">All</button>
+        <button class="menu-tab active" data-category="all">All Dishes</button>
         <button class="menu-tab" data-category="starters">Starters</button>
         <button class="menu-tab" data-category="mains">Main Course</button>
         <button class="menu-tab" data-category="desserts">Desserts</button>
         <button class="menu-tab" data-category="beverages">Beverages</button>
       </div>
 
-      <div class="menu-layout">
-        <div class="spotlight-card" id="spotlightCard">
-          <div class="spotlight-tag" id="spotTag">Chef's Signature</div>
-          <div class="spotlight-top">
-            <h3 class="spotlight-title" id="spotTitle">Heirloom Burrata &amp; Fig Oil</h3>
-            <span class="spotlight-price" id="spotPrice">$22</span>
+      <div class="book-stage">
+        <div class="menu-book" id="menuBook">
+          <!-- Left Page: Dish Image -->
+          <div class="book-page book-page-left">
+            <div class="dish-photo-frame" id="leftPageContent">
+              <img id="bookDishImg" src="" alt="" />
+              <span class="photo-badge" id="bookDishTag"></span>
+            </div>
           </div>
-          <p class="spotlight-desc" id="spotDesc">
-            Hand-pulled artisanal burrata, charred black mission figs, toasted pistachio dukkah, and cold-pressed fig leaf oil.
-          </p>
-          <div class="spotlight-meta">
-            <span id="spotDietary">Vegetarian â€¢ GF</span>
-            <span id="spotCalories">240 kcal</span>
-          </div>
-          <button type="button" class="replay-btn" id="replaySwapBtn">Replay Card Animation</button>
-        </div>
 
-        <div class="card-swap-stage">
-          <div class="card-swap-perspective" id="cardSwapContainer">
-            <div class="card-swap-inner" id="cardSwapInner"></div>
+          <!-- Animated Turning Page Leaf -->
+          <div class="turning-leaf" id="turningLeaf" aria-hidden="true">
+            <span>Heaven Kitchen</span>
+          </div>
+
+          <!-- Right Page: Dish Details & Page Turn Controls -->
+          <div class="book-page book-page-right">
+            <div id="rightPageContent">
+              <div class="page-eyebrow" id="bookCourseLabel">Course 01</div>
+              <div class="dish-heading-row">
+                <h3 class="dish-name" id="bookDishName"></h3>
+                <span class="dish-price" id="bookDishPrice"></span>
+              </div>
+              <p class="dish-story" id="bookDishDesc"></p>
+              <div class="dish-specs">
+                <span id="bookDishDiet"></span>
+                <span id="bookDishCal"></span>
+              </div>
+            </div>
+
+            <div class="book-controls">
+              <button type="button" class="page-btn" id="prevPageBtn">&larr; Previous Page</button>
+              <span class="page-indicator" id="pageIndicator">Page 1 of 8</span>
+              <button type="button" class="page-btn primary" id="nextPageBtn">Turn Page &rarr;</button>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- 3 Special Dishes Pages Hub -->
+  <section class="specials-hub">
+    <div class="container">
+      <div class="menu-header">
+        <span class="eyebrow">Curated Culinary Chapters</span>
+        <h2 class="section-title">Explore Our <em>Specialties</em></h2>
+        <p>Discover three dedicated pages crafted by Chef Aarav &amp; Meera.</p>
+      </div>
+
+      <div class="specials-grid">
+        <article class="special-page-card">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="7-Course Harvest Tasting" />
+          <div class="special-page-body">
+            <div>
+              <span class="page-eyebrow">Page 01 • Flagship Menu</span>
+              <h3>7-Course Harvest Tasting</h3>
+              <p>A poetic progression from dawn-foraged truffle broths to saffron-infused courses celebrating biodynamic farms.</p>
+            </div>
+            <a href="tasting-journey.html" class="explore-link">Open Tasting Page &rarr;</a>
+          </div>
+        </article>
+
+        <article class="special-page-card">
+          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Wood-Fired Hearth Specials" />
+          <div class="special-page-body">
+            <div>
+              <span class="page-eyebrow">Page 02 • Live Fire</span>
+              <h3>Wood-Fired Hearth Specials</h3>
+              <p>Binchotan charcoal and aged applewood embers imparting delicate botanical smoke to coastal catch and heritage cuts.</p>
+            </div>
+            <a href="hearth-specials.html" class="explore-link">Open Hearth Page &rarr;</a>
+          </div>
+        </article>
+
+        <article class="special-page-card">
+          <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80" alt="Botanical Elixirs & Desserts" />
+          <div class="special-page-body">
+            <div>
+              <span class="page-eyebrow">Page 03 • Apothecary &amp; Sweet</span>
+              <h3>Botanical Elixirs &amp; Mithai</h3>
+              <p>Zero-proof sacred tulsi hydrosols, Kashmiri saffron infusions, and rose-cardamom patisserie.</p>
+            </div>
+            <a href="botanical-elixirs.html" class="explore-link">Open Elixirs Page &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <script>
-    const MENU_DISHES = [
+    const DISH_PAGES = [
       {
         name: "Heirloom Burrata & Fig Oil",
         category: "starters",
         tag: "Chef's Signature",
         price: "$22",
-        dietary: "Vegetarian â€¢ GF",
+        dietary: "Vegetarian • GF",
         calories: "240 kcal",
-        description: "Hand-pulled artisanal burrata, charred black mission figs, toasted pistachio dukkah, and cold-pressed fig leaf oil.",
-        image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+        description: "Hand-pulled artisanal burrata served beside charred black mission figs, toasted pistachio dukkah, and cold-pressed fig leaf oil.",
+        image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80"
       },
       {
-        name: "Wild Morel & Truffle VeloutÃ©",
+        name: "Wild Morel & Truffle Velouté",
         category: "starters",
-        tag: "Foraged",
+        tag: "Foraged Harvest",
         price: "$26",
         dietary: "Plant-Based",
         calories: "290 kcal",
-        description: "Silky forest mushroom consommÃ© poured tableside over roasted hazelnut praline, thyme foam, and shaved black truffle.",
-        image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
+        description: "Silky forest mushroom velouté poured tableside over roasted hazelnut praline, garden thyme foam, and shaved black truffle.",
+        image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=1000&q=80"
       },
       {
         name: "Saffron Herb-Crusted Lamb",
@@ -234,18 +518,18 @@
         price: "$48",
         dietary: "Gluten-Free",
         calories: "620 kcal",
-        description: "Pasture-raised rack glazed in Kashmiri saffron jus, smoked parsnip purÃ©e, charred baby leeks, and rosemary ash.",
-        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+        description: "Pasture-raised rack glazed in Kashmiri saffron jus, paired with smoked parsnip purée, charred baby leeks, and rosemary ash.",
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=80"
       },
       {
         name: "Lemongrass Glazed Sea Bass",
         category: "mains",
-        tag: "Coastal Harvest",
+        tag: "Coastal Catch",
         price: "$44",
-        dietary: "Dairy-Free â€¢ GF",
+        dietary: "Dairy-Free • GF",
         calories: "510 kcal",
-        description: "Line-caught Chilean sea bass seared over binchotan charcoal with coconut-turmeric emulsion and crispy lotus root.",
-        image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80"
+        description: "Line-caught sea bass seared over binchotan charcoal with coconut-turmeric emulsion and crisp lotus root.",
+        image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=1000&q=80"
       },
       {
         name: "Cardamom & Rose Silk Tart",
@@ -254,8 +538,18 @@
         price: "$18",
         dietary: "Vegetarian",
         calories: "360 kcal",
-        description: "Almond-sablÃ© crust filled with green cardamom white chocolate ganache, Damascus rosewater gel, and 24k gold leaf.",
-        image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=80"
+        description: "Crisp almond sablé crust filled with green cardamom white chocolate ganache, Damascus rosewater gel, and 24k gold leaf.",
+        image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        name: "Smoked Fig & Honey Mille-Feuille",
+        category: "desserts",
+        tag: "Artisan Pastry",
+        price: "$19",
+        dietary: "Vegetarian",
+        calories: "390 kcal",
+        description: "Caramelized pastry layers folded with whipped mascarpone, wildflower honey, and roasted pistachio crumble.",
+        image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1000&q=80"
       },
       {
         name: "Smoked Tulsi & Yuzu Elixir",
@@ -264,160 +558,104 @@
         price: "$16",
         dietary: "Ayurvedic Tonic",
         calories: "85 kcal",
-        description: "Sacred holy basil hydrosol, wild mountain honey, sparkling yuzu juice, and aromatic cedarwood smoke infusion.",
-        image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+        description: "Sacred holy basil hydrosol, wild mountain honey, bright yuzu citrus, and aromatic cedarwood smoke infusion.",
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        name: "Saffron & Hibiscus Velvet Nectar",
+        category: "beverages",
+        tag: "Botanical Infusion",
+        price: "$15",
+        dietary: "Caffeine-Free",
+        calories: "70 kcal",
+        description: "Cold-steeped crimson hibiscus petals, Kashmiri saffron threads, ginger nectar, and crisp spring water.",
+        image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=1000&q=80"
       }
     ];
 
-    const swapInner = document.getElementById("cardSwapInner");
-    const swapContainer = document.getElementById("cardSwapContainer");
-    const tabs = document.querySelectorAll(".menu-tab");
+    let filteredPages = [...DISH_PAGES];
+    let currentPage = 0;
+    let flipping = false;
 
-    const spotTag = document.getElementById("spotTag");
-    const spotTitle = document.getElementById("spotTitle");
-    const spotPrice = document.getElementById("spotPrice");
-    const spotDesc = document.getElementById("spotDesc");
-    const spotDietary = document.getElementById("spotDietary");
-    const spotCalories = document.getElementById("spotCalories");
+    const leftContent = document.getElementById("leftPageContent");
+    const rightContent = document.getElementById("rightPageContent");
+    const turningLeaf = document.getElementById("turningLeaf");
 
-    let activeItems = [...MENU_DISHES];
-    let order = [];
-    let tl = null;
-    let timer = null;
+    const dishImg = document.getElementById("bookDishImg");
+    const dishTag = document.getElementById("bookDishTag");
+    const courseLabel = document.getElementById("bookCourseLabel");
+    const dishName = document.getElementById("bookDishName");
+    const dishPrice = document.getElementById("bookDishPrice");
+    const dishDesc = document.getElementById("bookDishDesc");
+    const dishDiet = document.getElementById("bookDishDiet");
+    const dishCal = document.getElementById("bookDishCal");
+    const pageIndicator = document.getElementById("pageIndicator");
 
-    const distX = 38;
-    const distY = 36;
-    const skewAmount = 4;
-    const delay = 4200;
+    function renderPage(index) {
+      const dish = filteredPages[index];
+      if (!dish) return;
 
-    function makeSlot(i, total) {
-      return {
-        x: i * distX,
-        y: -i * distY,
-        z: -i * distX * 1.5,
-        zIndex: total - i
-      };
+      dishImg.src = dish.image;
+      dishImg.alt = dish.name;
+      dishTag.textContent = dish.tag;
+      courseLabel.textContent = `${dish.category.toUpperCase()} • DISH 0${index + 1}`;
+      dishName.textContent = dish.name;
+      dishPrice.textContent = dish.price;
+      dishDesc.textContent = dish.description;
+      dishDiet.textContent = dish.dietary;
+      dishCal.textContent = dish.calories;
+      pageIndicator.textContent = `Page ${index + 1} of ${filteredPages.length}`;
+
+      leftContent.classList.remove("page-content-fade");
+      rightContent.classList.remove("page-content-fade");
+      void leftContent.offsetWidth;
+      leftContent.classList.add("page-content-fade");
+      rightContent.classList.add("page-content-fade");
     }
 
-    function setSpotlight(dish) {
-      spotTag.textContent = dish.tag;
-      spotTitle.textContent = dish.name;
-      spotPrice.textContent = dish.price;
-      spotDesc.textContent = dish.description;
-      spotDietary.textContent = dish.dietary;
-      spotCalories.textContent = dish.calories;
+    function turnToPage(nextIndex, direction) {
+      if (flipping || filteredPages.length <= 1) {
+        currentPage = (nextIndex + filteredPages.length) % filteredPages.length;
+        renderPage(currentPage);
+        return;
+      }
+      flipping = true;
+      turningLeaf.classList.remove("flip-next", "flip-prev");
+      void turningLeaf.offsetWidth;
+      turningLeaf.classList.add(direction === "prev" ? "flip-prev" : "flip-next");
+
+      setTimeout(() => {
+        currentPage = (nextIndex + filteredPages.length) % filteredPages.length;
+        renderPage(currentPage);
+      }, 280);
+
+      setTimeout(() => {
+        turningLeaf.classList.remove("flip-next", "flip-prev");
+        flipping = false;
+      }, 760);
     }
 
-    function buildStack(items) {
-      clearInterval(timer);
-      if (tl) tl.kill();
-      swapInner.innerHTML = "";
-      order = items.map((_, idx) => idx);
-      if (items.length) setSpotlight(items[0]);
-
-      const cardEls = items.map((dish, idx) => {
-        const card = document.createElement("div");
-        card.className = "swap-card";
-        card.innerHTML = `
-          <img src="${dish.image}" alt="${dish.name}" loading="lazy" />
-          <div class="swap-card-overlay">
-            <small>${dish.tag}</small>
-            <h3>${dish.name}</h3>
-            <span>${dish.price}</span>
-          </div>
-        `;
-        card.addEventListener("click", () => setSpotlight(dish));
-        swapInner.appendChild(card);
-
-        const slot = makeSlot(idx, items.length);
-        gsap.set(card, {
-          x: slot.x,
-          y: slot.y,
-          z: slot.z,
-          xPercent: -50,
-          yPercent: -50,
-          skewY: skewAmount,
-          transformOrigin: "center center",
-          zIndex: slot.zIndex,
-          force3D: true
-        });
-        return card;
-      });
-
-      const swap = () => {
-        if (order.length < 2) return;
-        const [front, ...rest] = order;
-        const elFront = cardEls[front];
-        if (!elFront) return;
-
-        tl = gsap.timeline();
-        tl.to(elFront, {
-          y: "+=440",
-          duration: 1.6,
-          ease: "elastic.out(0.6,0.9)"
-        });
-
-        tl.addLabel("promote", "-=1.44");
-        rest.forEach((idx, i) => {
-          const el = cardEls[idx];
-          const slot = makeSlot(i, cardEls.length);
-          tl.set(el, { zIndex: slot.zIndex }, "promote");
-          tl.to(
-            el,
-            { x: slot.x, y: slot.y, z: slot.z, duration: 1.6, ease: "elastic.out(0.6,0.9)" },
-            `promote+=${i * 0.14}`
-          );
-        });
-
-        const backSlot = makeSlot(cardEls.length - 1, cardEls.length);
-        tl.addLabel("return", "promote+=0.08");
-        tl.call(() => gsap.set(elFront, { zIndex: backSlot.zIndex }), undefined, "return");
-        tl.to(
-          elFront,
-          { x: backSlot.x, y: backSlot.y, z: backSlot.z, duration: 1.6, ease: "elastic.out(0.6,0.9)" },
-          "return"
-        );
-        tl.call(() => {
-          order = [...rest, front];
-          setSpotlight(items[order[0]]);
-        });
-      };
-
-      timer = window.setInterval(swap, delay);
-    }
-
-    swapContainer.addEventListener("mouseenter", () => {
-      tl?.pause();
-      clearInterval(timer);
+    document.getElementById("nextPageBtn").addEventListener("click", () => {
+      turnToPage(currentPage + 1, "next");
     });
 
-    swapContainer.addEventListener("mouseleave", () => {
-      tl?.play();
-      clearInterval(timer);
-      timer = window.setInterval(() => {
-        if (order.length >= 2) {
-          buildStack(activeItems);
-        }
-      }, delay);
+    document.getElementById("prevPageBtn").addEventListener("click", () => {
+      turnToPage(currentPage - 1, "prev");
     });
 
-    tabs.forEach((tab) => {
+    document.querySelectorAll(".menu-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
-        tabs.forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".menu-tab").forEach((t) => t.classList.remove("active"));
         tab.classList.add("active");
         const cat = tab.dataset.category;
-        activeItems = cat === "all" ? [...MENU_DISHES] : MENU_DISHES.filter((d) => d.category === cat);
-        buildStack(activeItems);
+        filteredPages = cat === "all" ? [...DISH_PAGES] : DISH_PAGES.filter((d) => d.category === cat);
+        currentPage = 0;
+        renderPage(currentPage);
       });
     });
 
-    document.getElementById("replaySwapBtn").addEventListener("click", () => {
-      buildStack(activeItems);
-    });
-
-    buildStack(activeItems);
+    renderPage(currentPage);
   </script>
   <script src="typewriter.js" defer></script>
 </body>
 </html>
-
