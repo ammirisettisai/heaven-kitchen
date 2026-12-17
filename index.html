@@ -27,135 +27,58 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: var(--font-sans); background: var(--ivory-bg); color: var(--text-dark); line-height: 1.7; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; border: none; background: none; cursor: pointer; }
+    button, input, select, textarea { font-family: inherit; }
+    button { border: none; background: none; cursor: pointer; }
     .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
     section { padding: clamp(4.5rem, 8vw, 7.5rem) 0; }
 
     /* Top Gold Scroll Progress Bar */
     .scroll-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      height: 3px;
-      width: 0%;
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
       background: linear-gradient(90deg, var(--gold), var(--gold-light));
-      z-index: 200;
-      pointer-events: none;
-      box-shadow: 0 0 10px rgba(197, 160, 89, 0.55);
+      z-index: 200; pointer-events: none; box-shadow: 0 0 10px rgba(197, 160, 89, 0.55);
     }
 
-    /* Custom Gold Cursor (pointer devices only) */
-    .hk-cursor-dot,
-    .hk-cursor-ring {
-      position: fixed;
-      top: 0;
-      left: 0;
-      pointer-events: none;
-      z-index: 999;
-      transform: translate(-50%, -50%);
-      opacity: 0;
+    /* Custom Gold Cursor */
+    .hk-cursor-dot, .hk-cursor-ring {
+      position: fixed; top: 0; left: 0; pointer-events: none; z-index: 999;
+      transform: translate(-50%, -50%); opacity: 0;
       transition: opacity 0.25s ease, width 0.28s var(--ease-page), height 0.28s var(--ease-page), background-color 0.28s var(--ease-page), border-color 0.28s var(--ease-page), border-radius 0.28s var(--ease-page);
     }
-
-    .hk-cursor-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--gold-light);
-    }
-
+    .hk-cursor-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-light); }
     .hk-cursor-ring {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(197, 160, 89, 0.75);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ivory-bg);
+      width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid rgba(197, 160, 89, 0.75);
+      display: flex; align-items: center; justify-content: center; font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--ivory-bg);
     }
-
-    body.hk-cursor-active .hk-cursor-dot,
-    body.hk-cursor-active .hk-cursor-ring {
-      opacity: 1;
-    }
-
-    body.hk-cursor-hover .hk-cursor-ring {
-      width: 54px;
-      height: 54px;
-      border-color: var(--gold-light);
-      background: rgba(27, 48, 34, 0.72);
-    }
-
+    body.hk-cursor-active .hk-cursor-dot, body.hk-cursor-active .hk-cursor-ring { opacity: 1; }
+    body.hk-cursor-hover .hk-cursor-ring { width: 54px; height: 54px; border-color: var(--gold-light); background: rgba(27, 48, 34, 0.72); }
     body.hk-cursor-pill .hk-cursor-ring {
-      width: auto;
-      min-width: 78px;
-      height: 30px;
-      padding: 0 12px;
-      border-radius: 999px;
-      background: var(--green-deep);
-      border-color: var(--gold-light);
-      color: var(--gold-light);
+      width: auto; min-width: 78px; height: 30px; padding: 0 12px; border-radius: 999px;
+      background: var(--green-deep); border-color: var(--gold-light); color: var(--gold-light);
     }
-
     @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
       .hk-cursor-dot, .hk-cursor-ring { display: none !important; }
       .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
     }
 
-    /* Scroll Reveal Utility */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(26px);
-      transition: opacity 0.75s var(--ease-page), transform 0.75s var(--ease-page);
-    }
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal-on-scroll { opacity: 0; transform: translateY(26px); transition: opacity 0.75s var(--ease-page), transform 0.75s var(--ease-page); }
+    .reveal-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
 
-    /* Floating Scroll-Down Quick Pill */
     .scroll-pill {
-      position: fixed;
-      right: 1.5rem;
-      bottom: 1.5rem;
-      z-index: 140;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.72rem 1.25rem;
-      border-radius: 999px;
-      background: rgba(27, 48, 34, 0.94);
-      color: var(--gold-light);
-      border: 1px solid rgba(197, 160, 89, 0.45);
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      box-shadow: 0 14px 30px rgba(15, 28, 20, 0.25);
-      opacity: 0;
-      transform: translateY(16px);
-      pointer-events: none;
+      position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 140;
+      display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.72rem 1.25rem; border-radius: 999px;
+      background: rgba(27, 48, 34, 0.94); color: var(--gold-light); border: 1px solid rgba(197, 160, 89, 0.45);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      box-shadow: 0 14px 30px rgba(15, 28, 20, 0.25); opacity: 0; transform: translateY(16px); pointer-events: none;
       transition: opacity 0.35s var(--ease-page), transform 0.35s var(--ease-page), background 0.25s ease;
     }
-    .scroll-pill.visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
-    }
-    .scroll-pill:hover {
-      background: var(--green-forest);
-      transform: translateY(-2px);
-    }
+    .scroll-pill.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .scroll-pill:hover { background: var(--green-forest); transform: translateY(-2px); }
 
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 0.75rem;
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 0.9rem;
+      display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.9rem;
     }
     .eyebrow::before, .eyebrow::after { content: ""; width: 26px; height: 1px; background: var(--gold); opacity: 0.65; }
 
@@ -166,46 +89,60 @@
     .section-title em { font-style: italic; color: var(--gold); font-weight: 400; }
 
     .navbar {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(27, 48, 34, 0.94); backdrop-filter: blur(14px);
+      position: sticky; top: 0; z-index: 100; background: rgba(27, 48, 34, 0.94); backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(197, 160, 89, 0.25); padding: 1rem 0; color: var(--ivory-bg);
     }
     .nav-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .brand { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 600; letter-spacing: 0.05em; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 1.5rem; list-style: none; font-size: 0.78rem; letter-spacing: 0.13em; text-transform: uppercase; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 1.35rem; list-style: none; font-size: 0.76rem; letter-spacing: 0.13em; text-transform: uppercase; }
     .nav-links a { padding-bottom: 4px; transition: color 0.3s; }
     .nav-links a:hover, .nav-links a.active { color: var(--gold-light); }
 
     .hero {
-      position: relative;
-      min-height: 68vh; display: flex; align-items: center; justify-content: center; text-align: center;
+      position: relative; min-height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center;
       background: linear-gradient(rgba(20, 36, 25, 0.72), rgba(20, 36, 25, 0.86)),
                   url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1800&q=80') center/cover;
-      background-position-y: var(--hero-bg-y, 50%);
-      color: var(--ivory-bg); padding: 4.5rem 1.5rem;
+      background-position-y: var(--hero-bg-y, 50%); color: var(--ivory-bg); padding: 4.5rem 1.5rem;
     }
-    .hero-content {
-      transform: translateY(var(--hero-shift, 0px));
-      will-change: transform;
-    }
+    .hero-content { transform: translateY(var(--hero-shift, 0px)); will-change: transform; }
     .hero h1 { font-family: var(--font-serif); font-size: clamp(2.8rem, 6vw, 4.6rem); font-weight: 400; line-height: 1.08; max-width: 820px; margin: 0 auto 1.2rem; }
     .hero h1 em { font-style: italic; color: var(--gold-light); }
     .hero p { max-width: 600px; margin: 0 auto 2rem; color: rgba(249, 246, 240, 0.86); }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
     .btn-gold {
       display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 2rem; border-radius: 999px;
       background: var(--gold); color: var(--green-deep); font-size: 0.78rem; font-weight: 600;
       letter-spacing: 0.16em; text-transform: uppercase; transition: transform 0.35s var(--ease-page), background 0.35s;
     }
     .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline-light {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 1.85rem; border-radius: 999px;
+      border: 1px solid rgba(249, 246, 240, 0.45); color: var(--ivory-bg); font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; transition: all 0.3s ease;
+    }
+    .btn-outline-light:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+    /* Story & Metrics Band */
+    .story-section { background: var(--ivory-bg); }
+    .story-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; align-items: center; }
+    .story-quote {
+      font-family: var(--font-serif); font-style: italic; font-size: 1.45rem; color: var(--green-deep);
+      border-left: 3px solid var(--gold); padding-left: 1.25rem; margin: 1.5rem 0;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; }
+    .stat-box { background: var(--cream-card); border: 1px solid rgba(197, 160, 89, 0.28); border-radius: 16px; padding: 1.25rem; text-align: center; }
+    .stat-num { font-family: var(--font-serif); font-size: 2.1rem; font-weight: 600; color: var(--gold); line-height: 1.1; }
+    .stat-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.35rem; }
+    .story-visual { border-radius: 24px; overflow: hidden; border: 1px solid rgba(197, 160, 89, 0.35); box-shadow: 0 24px 55px rgba(27, 48, 34, 0.14); }
+    .story-visual img { width: 100%; height: 460px; object-fit: cover; display: block; }
 
     /* Book Page-Turn Dish Menu */
     .menu-section { background: var(--cream-soft); }
     .menu-header { text-align: center; max-width: 680px; margin: 0 auto 2rem; }
     .menu-header p { color: var(--text-muted); margin-top: 0.85rem; }
-
     .menu-tabs {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem;
-      padding: 0.45rem; background: rgba(253, 251, 247, 0.92); border: 1px solid rgba(197, 160, 89, 0.32);
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; padding: 0.45rem;
+      background: rgba(253, 251, 247, 0.92); border: 1px solid rgba(197, 160, 89, 0.32);
       border-radius: 999px; width: fit-content; margin: 0 auto 3rem;
     }
     .menu-tab {
@@ -214,246 +151,85 @@
     }
     .menu-tab.active { background: var(--green-deep); color: var(--ivory-bg); }
 
-    .book-stage {
-      perspective: 2200px;
-      max-width: 1020px;
-      margin: 0 auto;
-    }
-
+    .book-stage { perspective: 2200px; max-width: 1020px; margin: 0 auto; }
     .menu-book {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #223829;
-      padding: 16px;
-      border-radius: 22px;
-      box-shadow: 0 30px 70px rgba(18, 32, 22, 0.24), inset 0 0 0 1px rgba(197, 160, 89, 0.35);
+      position: relative; display: grid; grid-template-columns: 1fr 1fr; background: #223829;
+      padding: 16px; border-radius: 22px; box-shadow: 0 30px 70px rgba(18, 32, 22, 0.24), inset 0 0 0 1px rgba(197, 160, 89, 0.35);
       transform-style: preserve-3d;
     }
-
     .menu-book::after {
-      content: "";
-      position: absolute;
-      top: 16px;
-      bottom: 16px;
-      left: 50%;
-      width: 24px;
-      transform: translateX(-50%);
+      content: ""; position: absolute; top: 16px; bottom: 16px; left: 50%; width: 24px; transform: translateX(-50%);
       background: linear-gradient(to right, rgba(0,0,0,0.02), rgba(27,48,34,0.22), rgba(255,255,255,0.25), rgba(27,48,34,0.16), rgba(0,0,0,0.02));
-      pointer-events: none;
-      z-index: 6;
+      pointer-events: none; z-index: 6;
     }
-
-    .book-page {
-      position: relative;
-      min-height: 450px;
-      background: var(--cream-card);
-      overflow: hidden;
-      transform-style: preserve-3d;
-      backface-visibility: hidden;
-    }
-
-    .book-page-left {
-      border-radius: 14px 4px 4px 14px;
-      box-shadow: inset -12px 0 24px rgba(27, 48, 34, 0.08);
-    }
-
-    .book-page-right {
-      border-radius: 4px 14px 14px 4px;
-      padding: 2.5rem 2.75rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: inset 12px 0 24px rgba(27, 48, 34, 0.08);
-    }
-
-    .dish-photo-frame {
-      width: 100%;
-      height: 100%;
-      min-height: 450px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .dish-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.8s var(--ease-page);
-    }
-
-    .book-page-left:hover .dish-photo-frame img {
-      transform: scale(1.05);
-    }
-
+    .book-page { position: relative; min-height: 450px; background: var(--cream-card); overflow: hidden; transform-style: preserve-3d; backface-visibility: hidden; }
+    .book-page-left { border-radius: 14px 4px 4px 14px; box-shadow: inset -12px 0 24px rgba(27, 48, 34, 0.08); }
+    .book-page-right { border-radius: 4px 14px 14px 4px; padding: 2.5rem 2.75rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 12px 0 24px rgba(27, 48, 34, 0.08); }
+    .dish-photo-frame { width: 100%; height: 100%; min-height: 450px; position: relative; overflow: hidden; }
+    .dish-photo-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--ease-page); }
+    .book-page-left:hover .dish-photo-frame img { transform: scale(1.05); }
     .photo-badge {
-      position: absolute;
-      top: 1.25rem;
-      left: 1.25rem;
-      background: rgba(27, 48, 34, 0.88);
-      color: var(--gold-light);
-      padding: 0.4rem 0.95rem;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      border: 1px solid rgba(197, 160, 89, 0.4);
+      position: absolute; top: 1.25rem; left: 1.25rem; background: rgba(27, 48, 34, 0.88); color: var(--gold-light);
+      padding: 0.4rem 0.95rem; border-radius: 999px; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid rgba(197, 160, 89, 0.4);
     }
 
     .turning-leaf {
-      position: absolute;
-      top: 16px;
-      bottom: 16px;
-      left: 50%;
-      width: calc(50% - 16px);
-      background: linear-gradient(to right, #EFE9DD, #FDFBF7 30%, #F5EFE3);
-      border-radius: 4px 14px 14px 4px;
-      box-shadow: 0 18px 40px rgba(15, 28, 20, 0.25);
-      transform-origin: left center;
-      transform-style: preserve-3d;
-      pointer-events: none;
-      opacity: 0;
-      z-index: 12;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      text-align: center;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.4rem;
-      color: var(--green-sage);
+      position: absolute; top: 16px; bottom: 16px; left: 50%; width: calc(50% - 16px);
+      background: linear-gradient(to right, #EFE9DD, #FDFBF7 30%, #F5EFE3); border-radius: 4px 14px 14px 4px;
+      box-shadow: 0 18px 40px rgba(15, 28, 20, 0.25); transform-origin: left center; transform-style: preserve-3d;
+      pointer-events: none; opacity: 0; z-index: 12; display: flex; align-items: center; justify-content: center;
+      padding: 2rem; text-align: center; font-family: var(--font-serif); font-style: italic; font-size: 1.4rem; color: var(--green-sage);
     }
-
-    .turning-leaf.flip-next {
-      opacity: 1;
-      animation: pageTurnForward 0.75s var(--ease-page) forwards;
-    }
-
-    .turning-leaf.flip-prev {
-      opacity: 1;
-      animation: pageTurnBackward 0.75s var(--ease-page) forwards;
-    }
-
+    .turning-leaf.flip-next { opacity: 1; animation: pageTurnForward 0.75s var(--ease-page) forwards; }
+    .turning-leaf.flip-prev { opacity: 1; animation: pageTurnBackward 0.75s var(--ease-page) forwards; }
     @keyframes pageTurnForward {
       0% { transform: rotateY(0deg); box-shadow: 4px 0 18px rgba(0,0,0,0.12); }
       50% { transform: rotateY(-88deg); box-shadow: 18px 0 32px rgba(0,0,0,0.26); }
       100% { transform: rotateY(-178deg); opacity: 0; box-shadow: 0 0 0 rgba(0,0,0,0); }
     }
-
     @keyframes pageTurnBackward {
       0% { transform: rotateY(-178deg); opacity: 0.9; }
       50% { transform: rotateY(-88deg); opacity: 1; box-shadow: 18px 0 32px rgba(0,0,0,0.26); }
       100% { transform: rotateY(0deg); opacity: 0; }
     }
+    .page-content-fade { animation: pageFadeIn 0.55s var(--ease-page) both; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    .page-content-fade {
-      animation: pageFadeIn 0.55s var(--ease-page) both;
-    }
-
-    @keyframes pageFadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .page-eyebrow {
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.6rem;
-    }
-
-    .dish-heading-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px dashed rgba(27, 48, 34, 0.16);
-    }
-
-    .dish-name {
-      font-family: var(--font-serif);
-      font-size: clamp(1.85rem, 3vw, 2.5rem);
-      font-weight: 600;
-      color: var(--green-deep);
-      line-height: 1.15;
-    }
-
-    .dish-price {
-      font-family: var(--font-serif);
-      font-size: 1.7rem;
-      font-weight: 600;
-      color: var(--gold);
-      white-space: nowrap;
-    }
-
-    .dish-story {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .dish-specs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--green-sage);
-      padding-top: 1rem;
-      border-top: 1px solid rgba(27, 48, 34, 0.1);
-    }
-
-    .book-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      margin-top: 2rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid rgba(27, 48, 34, 0.1);
-    }
-
+    .page-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .dish-heading-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; padding-bottom: 0.85rem; border-bottom: 1px dashed rgba(27, 48, 34, 0.16); }
+    .dish-name { font-family: var(--font-serif); font-size: clamp(1.85rem, 3vw, 2.5rem); font-weight: 600; color: var(--green-deep); line-height: 1.15; }
+    .dish-price { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 600; color: var(--gold); white-space: nowrap; }
+    .dish-story { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 1.5rem; }
+    .dish-specs { display: flex; flex-wrap: wrap; gap: 1.25rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-sage); padding-top: 1rem; border-top: 1px solid rgba(27, 48, 34, 0.1); }
+    .book-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid rgba(27, 48, 34, 0.1); }
     .page-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.45rem;
-      border-radius: 999px;
-      border: 1px solid var(--green-deep);
-      color: var(--green-deep);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      transition: all 0.3s ease;
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.45rem; border-radius: 999px;
+      border: 1px solid var(--green-deep); color: var(--green-deep); font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase; transition: all 0.3s ease;
     }
+    .page-btn:hover { background: var(--green-deep); color: var(--ivory-bg); }
+    .page-btn.primary { background: var(--green-deep); color: var(--ivory-bg); }
+    .page-btn.primary:hover { background: var(--green-forest); }
+    .page-indicator { font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; color: var(--text-muted); }
 
-    .page-btn:hover {
-      background: var(--green-deep);
-      color: var(--ivory-bg);
+    /* New: Interactive Evening Pairing & Mood Selector */
+    .pairing-section { background: var(--green-deep); color: var(--ivory-bg); }
+    .pairing-section .section-title { color: var(--ivory-bg); }
+    .mood-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
+    .mood-pill {
+      padding: 0.7rem 1.5rem; border-radius: 999px; border: 1px solid rgba(197, 160, 89, 0.4);
+      color: var(--gold-light); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; transition: all 0.3s ease;
     }
-
-    .page-btn.primary {
-      background: var(--green-deep);
-      color: var(--ivory-bg);
+    .mood-pill.active, .mood-pill:hover { background: var(--gold); color: var(--green-deep); border-color: var(--gold); font-weight: 600; }
+    .pairing-card {
+      max-width: 900px; margin: 0 auto; background: rgba(253, 251, 247, 0.06);
+      border: 1px solid rgba(197, 160, 89, 0.32); border-radius: 24px; padding: 2.25rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;
     }
-
-    .page-btn.primary:hover {
-      background: var(--green-forest);
-    }
-
-    .page-indicator {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.15rem;
-      color: var(--text-muted);
-    }
+    .pairing-card img { width: 100%; height: 270px; object-fit: cover; border-radius: 16px; }
+    .pairing-card h3 { font-family: var(--font-serif); font-size: 2rem; color: var(--ivory-bg); margin: 0.4rem 0 0.75rem; }
+    .pairing-card p { color: rgba(249, 246, 240, 0.8); font-size: 0.95rem; margin-bottom: 1.1rem; }
+    .pairing-elixir { font-size: 0.82rem; color: var(--gold-light); letter-spacing: 0.08em; }
 
     /* Special Pages Showcase Section */
     .specials-hub { background: var(--ivory-bg); }
@@ -473,8 +249,31 @@
     }
     .explore-link:hover { color: var(--green-deep); }
 
+    /* Table Reservation Section */
+    .reserve-section { background: var(--cream-soft); }
+    .reserve-box {
+      max-width: 820px; margin: 2.5rem auto 0; background: var(--cream-card);
+      border: 1px solid rgba(197, 160, 89, 0.35); border-radius: 24px; padding: 2.5rem;
+      box-shadow: 0 20px 50px rgba(27, 48, 34, 0.08);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .form-field { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-field.full { grid-column: 1 / -1; }
+    .form-field label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green-deep); font-weight: 600; }
+    .form-field input, .form-field select, .form-field textarea {
+      padding: 0.8rem 1rem; border-radius: 12px; border: 1px solid rgba(27, 48, 34, 0.2);
+      background: #FFFFFF; color: var(--text-dark); font-size: 0.92rem;
+    }
+    .reserve-status { margin-top: 1rem; font-size: 0.9rem; color: var(--green-deep); font-weight: 500; min-height: 1.4em; }
+
+    .site-footer {
+      background: #142419; color: rgba(249, 246, 240, 0.78); padding: 2.5rem 0;
+      border-top: 1px solid rgba(197, 160, 89, 0.25); font-size: 0.85rem;
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+
     @media (max-width: 960px) {
-      .menu-book { grid-template-columns: 1fr; }
+      .story-grid, .pairing-card, .menu-book { grid-template-columns: 1fr; }
       .menu-book::after, .turning-leaf { display: none; }
       .book-page-left, .dish-photo-frame { min-height: 290px; border-radius: 14px 14px 4px 4px; }
       .book-page-right { border-radius: 4px 4px 14px 14px; padding: 1.75rem; }
@@ -482,6 +281,7 @@
     }
     @media (max-width: 680px) {
       .nav-links { display: none; }
+      .form-grid, .stats-grid { grid-template-columns: 1fr; }
       .scroll-pill { right: 1rem; bottom: 1rem; }
     }
   </style>
@@ -491,9 +291,9 @@
   <div class="hk-cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="hk-cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
-  <a href="#menu" class="scroll-pill" id="scrollPill" data-cursor-label="Menu">
-    <span>Dish Book</span>
-    <span>&uarr;</span>
+  <a href="#reserve" class="scroll-pill" id="scrollPill" data-cursor-label="Reserve">
+    <span>Book Table</span>
+    <span>&darr;</span>
   </a>
 
   <header class="navbar">
@@ -501,9 +301,12 @@
       <a href="index.html" class="brand">Heaven Kitchen</a>
       <ul class="nav-links">
         <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="#story">Philosophy</a></li>
+        <li><a href="#menu">Dish Book</a></li>
         <li><a href="tasting-journey.html">7-Course Tasting</a></li>
         <li><a href="hearth-specials.html">Wood-Fired Hearth</a></li>
         <li><a href="botanical-elixirs.html">Botanical Elixirs</a></li>
+        <li><a href="#reserve">Reserve</a></li>
       </ul>
     </div>
   </header>
@@ -512,8 +315,31 @@
     <div class="hero-content" id="heroContent">
       <span class="eyebrow">Earth to Table • Soulful Gastronomy</span>
       <h1>Botanical Gastronomy in <em>Every Turned Page</em></h1>
-      <p>Flip through Heaven Kitchen’s illustrated dish book below, or explore our dedicated tasting, wood-fired hearth, and botanical elixir pages.</p>
-      <a href="#menu" class="btn-gold" data-cursor-label="Open">Open Dish Book</a>
+      <p>Flip through Heaven Kitchen’s illustrated dish book, match a dish to your evening mood, and explore our three dedicated culinary chapters.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-gold" data-cursor-label="Open">Open Dish Book</a>
+        <a href="#reserve" class="btn-outline-light" data-cursor-label="Book">Reserve a Table</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy & Kitchen Stats -->
+  <section class="story-section" id="story">
+    <div class="container story-grid">
+      <div class="reveal-on-scroll">
+        <span class="eyebrow">Our Culinary Ethos</span>
+        <h2 class="section-title">Rooted in <em>Quiet Craft</em></h2>
+        <p class="story-quote">“Every plate is an invitation to slow down—where heirloom harvest, live ember, and botanical aroma meet in stillness.”</p>
+        <p style="color:var(--text-muted);">At Heaven Kitchen, each course begins with morning market ingredients, cold-pressed herbal oils, and slow wood-fired technique designed for unhurried evenings.</p>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-num">07</div><div class="stat-label">Tasting Courses</div></div>
+          <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">Seasonal Sourcing</div></div>
+          <div class="stat-box"><div class="stat-num">12+</div><div class="stat-label">House Elixirs</div></div>
+        </div>
+      </div>
+      <div class="story-visual reveal-on-scroll">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80" alt="Heaven Kitchen Dining Room & Plating" />
+      </div>
     </div>
   </section>
 
@@ -536,7 +362,6 @@
 
       <div class="book-stage reveal-on-scroll">
         <div class="menu-book" id="menuBook">
-          <!-- Left Page: Dish Image -->
           <div class="book-page book-page-left" data-cursor-label="Flip">
             <div class="dish-photo-frame" id="leftPageContent">
               <img id="bookDishImg" src="" alt="" />
@@ -544,12 +369,10 @@
             </div>
           </div>
 
-          <!-- Animated Turning Page Leaf -->
           <div class="turning-leaf" id="turningLeaf" aria-hidden="true">
             <span>Heaven Kitchen</span>
           </div>
 
-          <!-- Right Page: Dish Details & Page Turn Controls -->
           <div class="book-page book-page-right">
             <div id="rightPageContent">
               <div class="page-eyebrow" id="bookCourseLabel">Course 01</div>
@@ -575,13 +398,41 @@
     </div>
   </section>
 
+  <!-- New Feature: Interactive Mood & Elixir Pairing Finder -->
+  <section class="pairing-section" id="pairings">
+    <div class="container">
+      <div class="menu-header reveal-on-scroll">
+        <span class="eyebrow">Sommelier &amp; Apothecary Match</span>
+        <h2 class="section-title">Pairings by <em>Evening Mood</em></h2>
+        <p style="color:rgba(249,246,240,0.78);">Select how you want the evening to feel and see our recommended signature dish and zero-proof pairing.</p>
+      </div>
+
+      <div class="mood-pills" id="moodPills">
+        <button type="button" class="mood-pill active" data-mood="candlelit">Candlelit &amp; Rich</button>
+        <button type="button" class="mood-pill" data-mood="bright">Fresh &amp; Botanical</button>
+        <button type="button" class="mood-pill" data-mood="hearth">Smoky &amp; Grounded</button>
+        <button type="button" class="mood-pill" data-mood="sweet">Floral &amp; Serene</button>
+      </div>
+
+      <div class="pairing-card reveal-on-scroll" id="pairingCard">
+        <img id="pairingImg" src="" alt="" />
+        <div>
+          <span class="page-eyebrow" id="pairingMoodLabel">Candlelit &amp; Rich</span>
+          <h3 id="pairingDishTitle"></h3>
+          <p id="pairingDishDesc"></p>
+          <div class="pairing-elixir" id="pairingElixirText"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 3 Special Dishes Pages Hub -->
   <section class="specials-hub">
     <div class="container">
       <div class="menu-header reveal-on-scroll">
         <span class="eyebrow">Curated Culinary Chapters</span>
         <h2 class="section-title">Explore Our <em>Specialties</em></h2>
-        <p>Discover three dedicated pages crafted by Chef Aarav &amp; Meera.</p>
+        <p>Discover three dedicated pages crafted for tasting nights, live fire, and botanical pairings.</p>
       </div>
 
       <div class="specials-grid">
@@ -591,7 +442,7 @@
             <div>
               <span class="page-eyebrow">Page 01 • Flagship Menu</span>
               <h3>7-Course Harvest Tasting</h3>
-              <p>A poetic progression from dawn-foraged truffle broths to saffron-infused courses celebrating biodynamic farms.</p>
+              <p>A poetic progression from dawn-foraged truffle broths to saffron-infused courses celebrating seasonal farms.</p>
             </div>
             <a href="tasting-journey.html" class="explore-link">Open Tasting Page &rarr;</a>
           </div>
@@ -623,6 +474,63 @@
       </div>
     </div>
   </section>
+
+  <!-- Table Reservation Section -->
+  <section class="reserve-section" id="reserve">
+    <div class="container">
+      <div class="menu-header reveal-on-scroll">
+        <span class="eyebrow">Evening Seating</span>
+        <h2 class="section-title">Reserve Your <em>Table</em></h2>
+        <p>Request dinner seating, tasting menu preference, or private celebration notes.</p>
+      </div>
+
+      <form class="reserve-box reveal-on-scroll" id="reserveForm">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="guestName">Full Name</label>
+            <input id="guestName" type="text" placeholder="Your name" required />
+          </div>
+          <div class="form-field">
+            <label for="guestEmail">Email Address</label>
+            <input id="guestEmail" type="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-field">
+            <label for="guestCount">Guests</label>
+            <select id="guestCount">
+              <option value="2 Guests">2 Guests</option>
+              <option value="4 Guests">4 Guests</option>
+              <option value="6 Guests">6 Guests</option>
+              <option value="8+ Private Table">8+ Private Table</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="guestExperience">Preferred Experience</label>
+            <select id="guestExperience">
+              <option value="À La Carte Dish Book">À La Carte Dish Book</option>
+              <option value="7-Course Harvest Tasting">7-Course Harvest Tasting</option>
+              <option value="Wood-Fired Hearth Seating">Wood-Fired Hearth Seating</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="guestNotes">Dietary &amp; Occasion Notes</label>
+            <textarea id="guestNotes" rows="3" placeholder="Allergies, anniversary celebration, or seating preferences..."></textarea>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+          <button type="submit" class="btn-gold" data-cursor-label="Confirm">Request Reservation</button>
+          <div class="reserve-status" id="reserveStatus"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span style="font-family:var(--font-serif);font-size:1.35rem;color:var(--ivory-bg);">Heaven Kitchen</span>
+      <span>Tue–Sun • 5:30 PM – 11:00 PM • Seasonal Tasting &amp; Hearth</span>
+      <a href="#heroSection" style="color:var(--gold-light);">Back to Top &uarr;</a>
+    </div>
+  </footer>
 
   <script>
     const DISH_PAGES = [
@@ -708,6 +616,37 @@
       }
     ];
 
+    const MOOD_PAIRINGS = {
+      candlelit: {
+        label: "Candlelit & Rich",
+        dish: "Wild Morel & Truffle Velouté",
+        desc: "Velvety forest mushrooms, toasted hazelnut praline, and aromatic thyme for a warm, intimate evening.",
+        elixir: "Recommended Pairing: Smoked Tulsi & Yuzu Elixir",
+        image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=900&q=80"
+      },
+      bright: {
+        label: "Fresh & Botanical",
+        dish: "Heirloom Burrata & Fig Oil",
+        desc: "Crisp orchard fruit, nutty dukkah crunch, and bright cold-pressed fig leaf oil.",
+        elixir: "Recommended Pairing: Saffron & Hibiscus Velvet Nectar",
+        image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80"
+      },
+      hearth: {
+        label: "Smoky & Grounded",
+        dish: "Saffron Herb-Crusted Lamb",
+        desc: "Charcoal-kissed crust, saffron jus, and smoked parsnip purée straight from the live hearth.",
+        elixir: "Recommended Pairing: Cedar & Ginger Sparkler",
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+      },
+      sweet: {
+        label: "Floral & Serene",
+        dish: "Cardamom & Rose Silk Tart",
+        desc: "Delicate green cardamom ganache, Damascus rosewater gel, and 24k gold finish.",
+        elixir: "Recommended Pairing: Warm Cardamom & Honey Tisane",
+        image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=80"
+      }
+    };
+
     let filteredPages = [...DISH_PAGES];
     let currentPage = 0;
     let flipping = false;
@@ -715,7 +654,6 @@
     const leftContent = document.getElementById("leftPageContent");
     const rightContent = document.getElementById("rightPageContent");
     const turningLeaf = document.getElementById("turningLeaf");
-
     const dishImg = document.getElementById("bookDishImg");
     const dishTag = document.getElementById("bookDishTag");
     const courseLabel = document.getElementById("bookCourseLabel");
@@ -729,7 +667,6 @@
     function renderPage(index) {
       const dish = filteredPages[index];
       if (!dish) return;
-
       dishImg.src = dish.image;
       dishImg.alt = dish.name;
       dishTag.textContent = dish.tag;
@@ -770,17 +707,9 @@
       }, 760);
     }
 
-    document.getElementById("nextPageBtn").addEventListener("click", () => {
-      turnToPage(currentPage + 1, "next");
-    });
-
-    document.getElementById("prevPageBtn").addEventListener("click", () => {
-      turnToPage(currentPage - 1, "prev");
-    });
-
-    leftContent.addEventListener("click", () => {
-      turnToPage(currentPage + 1, "next");
-    });
+    document.getElementById("nextPageBtn").addEventListener("click", () => turnToPage(currentPage + 1, "next"));
+    document.getElementById("prevPageBtn").addEventListener("click", () => turnToPage(currentPage - 1, "prev"));
+    leftContent.addEventListener("click", () => turnToPage(currentPage + 1, "next"));
 
     document.querySelectorAll(".menu-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
@@ -792,10 +721,46 @@
         renderPage(currentPage);
       });
     });
-
     renderPage(currentPage);
 
-    // Scroll Progress Bar, Hero Parallax, Floating Pill & Scroll Reveals
+    // Mood Pairing Selector
+    const pairingImg = document.getElementById("pairingImg");
+    const pairingMoodLabel = document.getElementById("pairingMoodLabel");
+    const pairingDishTitle = document.getElementById("pairingDishTitle");
+    const pairingDishDesc = document.getElementById("pairingDishDesc");
+    const pairingElixirText = document.getElementById("pairingElixirText");
+
+    function renderMood(key) {
+      const item = MOOD_PAIRINGS[key] || MOOD_PAIRINGS.candlelit;
+      pairingImg.src = item.image;
+      pairingImg.alt = item.dish;
+      pairingMoodLabel.textContent = item.label;
+      pairingDishTitle.textContent = item.dish;
+      pairingDishDesc.textContent = item.desc;
+      pairingElixirText.textContent = item.elixir;
+    }
+
+    document.querySelectorAll(".mood-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".mood-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        renderMood(pill.dataset.mood);
+      });
+    });
+    renderMood("candlelit");
+
+    // Reservation Form Feedback
+    document.getElementById("reserveForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("guestName").value.trim();
+      const guests = document.getElementById("guestCount").value;
+      const exp = document.getElementById("guestExperience").value;
+      document.getElementById("reserveStatus").textContent =
+        `Thank you, ${name}. Reservation note recorded for ${guests} (${exp}).`;
+      e.target.reset();
+    });
+
+    // Scroll Progress, Hero Parallax, Floating Pill & Reveals
     const scrollProgress = document.getElementById("scrollProgress");
     const scrollPill = document.getElementById("scrollPill");
     const heroSection = document.getElementById("heroSection");
@@ -806,11 +771,7 @@
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
       if (scrollProgress) scrollProgress.style.width = pct + "%";
-
-      if (scrollPill) {
-        scrollPill.classList.toggle("visible", window.scrollY > 360);
-      }
-
+      if (scrollPill) scrollPill.classList.toggle("visible", window.scrollY > 380);
       if (!reducedMotion && heroSection && heroContent) {
         const rect = heroSection.getBoundingClientRect();
         const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height)));
@@ -835,25 +796,19 @@
     );
     document.querySelectorAll(".reveal-on-scroll").forEach((el) => revealObserver.observe(el));
 
-    // Smooth Gold Cursor (fine pointer devices only)
+    // Smooth Gold Cursor
     const canUseCustomCursor = window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion;
     if (canUseCustomCursor) {
       const dot = document.getElementById("cursorDot");
       const ring = document.getElementById("cursorRing");
-      let mouseX = -100, mouseY = -100;
-      let ringX = -100, ringY = -100;
+      let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
 
       document.addEventListener("mousemove", (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
+        mouseX = e.clientX; mouseY = e.clientY;
         document.body.classList.add("hk-cursor-active");
-        dot.style.left = mouseX + "px";
-        dot.style.top = mouseY + "px";
+        dot.style.left = mouseX + "px"; dot.style.top = mouseY + "px";
       });
-
-      document.addEventListener("mouseleave", () => {
-        document.body.classList.remove("hk-cursor-active");
-      });
+      document.addEventListener("mouseleave", () => document.body.classList.remove("hk-cursor-active"));
 
       document.querySelectorAll("[data-cursor-label], a, button").forEach((el) => {
         const label = el.getAttribute("data-cursor-label") || "";
