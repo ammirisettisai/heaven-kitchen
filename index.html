@@ -1,0 +1,423 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heaven Kitchen | Organic Luxury & Soulful Fine Dining</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    :root {
+      --green-deep: #1B3022;
+      --green-sage: #4A6653;
+      --ivory-bg: #F9F6F0;
+      --cream-soft: #EFE9DD;
+      --cream-card: #FDFBF7;
+      --gold: #C5A059;
+      --gold-light: #D8B878;
+      --text-dark: #1A241E;
+      --text-muted: #55635A;
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--ivory-bg); color: var(--text-dark); line-height: 1.7; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; border: none; background: none; cursor: pointer; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+    section { padding: clamp(4.5rem, 8vw, 7.5rem) 0; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.75rem;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.24em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 0.9rem;
+    }
+    .eyebrow::before, .eyebrow::after { content: ""; width: 26px; height: 1px; background: var(--gold); opacity: 0.65; }
+
+    .section-title {
+      font-family: var(--font-serif); font-size: clamp(2.3rem, 4.5vw, 3.65rem);
+      font-weight: 500; line-height: 1.12; color: var(--green-deep);
+    }
+    .section-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(27, 48, 34, 0.92); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.25); padding: 1rem 0; color: var(--ivory-bg);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; letter-spacing: 0.05em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .hero {
+      min-height: 72vh; display: flex; align-items: center; justify-content: center; text-align: center;
+      background: linear-gradient(rgba(20, 36, 25, 0.72), rgba(20, 36, 25, 0.85)),
+                  url('https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1800&q=80') center/cover;
+      color: var(--ivory-bg); padding: 5rem 1.5rem;
+    }
+    .hero h1 { font-family: var(--font-serif); font-size: clamp(2.8rem, 6vw, 4.8rem); font-weight: 400; line-height: 1.08; max-width: 780px; margin: 0 auto 1.25rem; }
+    .hero h1 em { font-style: italic; color: var(--gold-light); }
+    .hero p { max-width: 580px; margin: 0 auto 2rem; color: rgba(249, 246, 240, 0.85); }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.9rem 2rem; border-radius: 999px;
+      background: var(--gold); color: var(--green-deep); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.16em; text-transform: uppercase; transition: transform 0.35s var(--ease-luxury), background 0.35s;
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    /* Menu Section with GSAP CardSwap */
+    .menu-section { background: var(--cream-soft); }
+    .menu-header { text-align: center; max-width: 680px; margin: 0 auto 2.25rem; }
+    .menu-header p { color: var(--text-muted); margin-top: 0.85rem; }
+
+    .menu-tabs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem;
+      padding: 0.45rem; background: rgba(253, 251, 247, 0.9); border: 1px solid rgba(197, 160, 89, 0.3);
+      border-radius: 999px; width: fit-content; margin: 0 auto 3.5rem;
+    }
+    .menu-tab {
+      padding: 0.6rem 1.35rem; border-radius: 999px; font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.13em; text-transform: uppercase; color: var(--text-muted); transition: all 0.35s ease;
+    }
+    .menu-tab.active { background: var(--green-deep); color: var(--ivory-bg); }
+
+    .menu-layout {
+      display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 3.5rem; align-items: center;
+    }
+
+    .spotlight-card {
+      background: var(--cream-card); border: 1px solid rgba(197, 160, 89, 0.32);
+      border-radius: 24px; padding: 2.25rem; box-shadow: 0 20px 48px rgba(27, 48, 34, 0.08);
+    }
+    .spotlight-tag { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .spotlight-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin: 0.6rem 0 1rem; }
+    .spotlight-title { font-family: var(--font-serif); font-size: 2.15rem; font-weight: 600; color: var(--green-deep); line-height: 1.15; }
+    .spotlight-price { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 600; color: var(--gold); }
+    .spotlight-desc { color: var(--text-muted); margin-bottom: 1.5rem; }
+    .spotlight-meta {
+      padding-top: 1rem; border-top: 1px solid rgba(27, 48, 34, 0.1);
+      display: flex; justify-content: space-between; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-sage);
+    }
+    .replay-btn {
+      margin-top: 1.25rem; padding: 0.7rem 1.4rem; border-radius: 999px;
+      border: 1px solid rgba(27, 48, 34, 0.25); font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--green-deep);
+    }
+    .replay-btn:hover { background: var(--green-deep); color: var(--ivory-bg); }
+
+    .card-swap-stage {
+      display: flex; justify-content: center; align-items: center; min-height: 390px;
+    }
+    .card-swap-perspective {
+      position: relative; width: 390px; height: 310px; perspective: 1200px;
+    }
+    .card-swap-inner {
+      position: relative; width: 100%; height: 100%; transform-style: preserve-3d;
+    }
+    .swap-card {
+      position: absolute; top: 50%; left: 50%; width: 390px; height: 310px;
+      border-radius: 20px; overflow: hidden; border: 1px solid rgba(197, 160, 89, 0.38);
+      background: var(--cream-card); box-shadow: 0 24px 55px rgba(27, 48, 34, 0.18);
+      transform-style: preserve-3d; will-change: transform; backface-visibility: hidden; cursor: pointer;
+    }
+    .swap-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-luxury); }
+    .swap-card:hover img { transform: scale(1.08); }
+    .swap-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(19, 34, 24, 0.92) 0%, rgba(19, 34, 24, 0.25) 55%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; color: #F9F6F0;
+    }
+    .swap-card-overlay small { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); }
+    .swap-card-overlay h3 { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 500; line-height: 1.2; }
+    .swap-card-overlay span { font-family: var(--font-serif); font-size: 1.25rem; color: var(--gold-light); margin-top: 0.25rem; }
+
+    @media (max-width: 900px) {
+      .menu-layout { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 480px) {
+      .card-swap-perspective, .swap-card { width: 300px; height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">Heaven Kitchen</a>
+      <ul class="nav-links">
+        <li><a href="#menu">Signature Menu</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">Earth to Table â€¢ GSAP CardSwap Menu</span>
+      <h1>Botanical Gastronomy in <em>Living Motion</em></h1>
+      <p>Explore Heaven Kitchenâ€™s seasonal tasting dishes through an interactive depth-perspective card stack.</p>
+      <a href="#menu" class="btn-gold">Explore Signature Menu</a>
+    </div>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="menu-header">
+        <span class="eyebrow">Seasonal Tasting &amp; Ã€ La Carte</span>
+        <h2 class="section-title">Signature <em>Creations</em></h2>
+        <p>Hover over the stack to pause, click a dish card to focus its tasting notes, or switch categories below.</p>
+      </div>
+
+      <div class="menu-tabs" id="menuTabs">
+        <button class="menu-tab active" data-category="all">All</button>
+        <button class="menu-tab" data-category="starters">Starters</button>
+        <button class="menu-tab" data-category="mains">Main Course</button>
+        <button class="menu-tab" data-category="desserts">Desserts</button>
+        <button class="menu-tab" data-category="beverages">Beverages</button>
+      </div>
+
+      <div class="menu-layout">
+        <div class="spotlight-card" id="spotlightCard">
+          <div class="spotlight-tag" id="spotTag">Chef's Signature</div>
+          <div class="spotlight-top">
+            <h3 class="spotlight-title" id="spotTitle">Heirloom Burrata &amp; Fig Oil</h3>
+            <span class="spotlight-price" id="spotPrice">$22</span>
+          </div>
+          <p class="spotlight-desc" id="spotDesc">
+            Hand-pulled artisanal burrata, charred black mission figs, toasted pistachio dukkah, and cold-pressed fig leaf oil.
+          </p>
+          <div class="spotlight-meta">
+            <span id="spotDietary">Vegetarian â€¢ GF</span>
+            <span id="spotCalories">240 kcal</span>
+          </div>
+          <button type="button" class="replay-btn" id="replaySwapBtn">Replay Card Animation</button>
+        </div>
+
+        <div class="card-swap-stage">
+          <div class="card-swap-perspective" id="cardSwapContainer">
+            <div class="card-swap-inner" id="cardSwapInner"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const MENU_DISHES = [
+      {
+        name: "Heirloom Burrata & Fig Oil",
+        category: "starters",
+        tag: "Chef's Signature",
+        price: "$22",
+        dietary: "Vegetarian â€¢ GF",
+        calories: "240 kcal",
+        description: "Hand-pulled artisanal burrata, charred black mission figs, toasted pistachio dukkah, and cold-pressed fig leaf oil.",
+        image: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Wild Morel & Truffle VeloutÃ©",
+        category: "starters",
+        tag: "Foraged",
+        price: "$26",
+        dietary: "Plant-Based",
+        calories: "290 kcal",
+        description: "Silky forest mushroom consommÃ© poured tableside over roasted hazelnut praline, thyme foam, and shaved black truffle.",
+        image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Saffron Herb-Crusted Lamb",
+        category: "mains",
+        tag: "Wood-Fired",
+        price: "$48",
+        dietary: "Gluten-Free",
+        calories: "620 kcal",
+        description: "Pasture-raised rack glazed in Kashmiri saffron jus, smoked parsnip purÃ©e, charred baby leeks, and rosemary ash.",
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Lemongrass Glazed Sea Bass",
+        category: "mains",
+        tag: "Coastal Harvest",
+        price: "$44",
+        dietary: "Dairy-Free â€¢ GF",
+        calories: "510 kcal",
+        description: "Line-caught Chilean sea bass seared over binchotan charcoal with coconut-turmeric emulsion and crispy lotus root.",
+        image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Cardamom & Rose Silk Tart",
+        category: "desserts",
+        tag: "Botanical Sweet",
+        price: "$18",
+        dietary: "Vegetarian",
+        calories: "360 kcal",
+        description: "Almond-sablÃ© crust filled with green cardamom white chocolate ganache, Damascus rosewater gel, and 24k gold leaf.",
+        image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        name: "Smoked Tulsi & Yuzu Elixir",
+        category: "beverages",
+        tag: "Zero-Proof Elixir",
+        price: "$16",
+        dietary: "Ayurvedic Tonic",
+        calories: "85 kcal",
+        description: "Sacred holy basil hydrosol, wild mountain honey, sparkling yuzu juice, and aromatic cedarwood smoke infusion.",
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const swapInner = document.getElementById("cardSwapInner");
+    const swapContainer = document.getElementById("cardSwapContainer");
+    const tabs = document.querySelectorAll(".menu-tab");
+
+    const spotTag = document.getElementById("spotTag");
+    const spotTitle = document.getElementById("spotTitle");
+    const spotPrice = document.getElementById("spotPrice");
+    const spotDesc = document.getElementById("spotDesc");
+    const spotDietary = document.getElementById("spotDietary");
+    const spotCalories = document.getElementById("spotCalories");
+
+    let activeItems = [...MENU_DISHES];
+    let order = [];
+    let tl = null;
+    let timer = null;
+
+    const distX = 38;
+    const distY = 36;
+    const skewAmount = 4;
+    const delay = 4200;
+
+    function makeSlot(i, total) {
+      return {
+        x: i * distX,
+        y: -i * distY,
+        z: -i * distX * 1.5,
+        zIndex: total - i
+      };
+    }
+
+    function setSpotlight(dish) {
+      spotTag.textContent = dish.tag;
+      spotTitle.textContent = dish.name;
+      spotPrice.textContent = dish.price;
+      spotDesc.textContent = dish.description;
+      spotDietary.textContent = dish.dietary;
+      spotCalories.textContent = dish.calories;
+    }
+
+    function buildStack(items) {
+      clearInterval(timer);
+      if (tl) tl.kill();
+      swapInner.innerHTML = "";
+      order = items.map((_, idx) => idx);
+      if (items.length) setSpotlight(items[0]);
+
+      const cardEls = items.map((dish, idx) => {
+        const card = document.createElement("div");
+        card.className = "swap-card";
+        card.innerHTML = `
+          <img src="${dish.image}" alt="${dish.name}" loading="lazy" />
+          <div class="swap-card-overlay">
+            <small>${dish.tag}</small>
+            <h3>${dish.name}</h3>
+            <span>${dish.price}</span>
+          </div>
+        `;
+        card.addEventListener("click", () => setSpotlight(dish));
+        swapInner.appendChild(card);
+
+        const slot = makeSlot(idx, items.length);
+        gsap.set(card, {
+          x: slot.x,
+          y: slot.y,
+          z: slot.z,
+          xPercent: -50,
+          yPercent: -50,
+          skewY: skewAmount,
+          transformOrigin: "center center",
+          zIndex: slot.zIndex,
+          force3D: true
+        });
+        return card;
+      });
+
+      const swap = () => {
+        if (order.length < 2) return;
+        const [front, ...rest] = order;
+        const elFront = cardEls[front];
+        if (!elFront) return;
+
+        tl = gsap.timeline();
+        tl.to(elFront, {
+          y: "+=440",
+          duration: 1.6,
+          ease: "elastic.out(0.6,0.9)"
+        });
+
+        tl.addLabel("promote", "-=1.44");
+        rest.forEach((idx, i) => {
+          const el = cardEls[idx];
+          const slot = makeSlot(i, cardEls.length);
+          tl.set(el, { zIndex: slot.zIndex }, "promote");
+          tl.to(
+            el,
+            { x: slot.x, y: slot.y, z: slot.z, duration: 1.6, ease: "elastic.out(0.6,0.9)" },
+            `promote+=${i * 0.14}`
+          );
+        });
+
+        const backSlot = makeSlot(cardEls.length - 1, cardEls.length);
+        tl.addLabel("return", "promote+=0.08");
+        tl.call(() => gsap.set(elFront, { zIndex: backSlot.zIndex }), undefined, "return");
+        tl.to(
+          elFront,
+          { x: backSlot.x, y: backSlot.y, z: backSlot.z, duration: 1.6, ease: "elastic.out(0.6,0.9)" },
+          "return"
+        );
+        tl.call(() => {
+          order = [...rest, front];
+          setSpotlight(items[order[0]]);
+        });
+      };
+
+      timer = window.setInterval(swap, delay);
+    }
+
+    swapContainer.addEventListener("mouseenter", () => {
+      tl?.pause();
+      clearInterval(timer);
+    });
+
+    swapContainer.addEventListener("mouseleave", () => {
+      tl?.play();
+      clearInterval(timer);
+      timer = window.setInterval(() => {
+        if (order.length >= 2) {
+          buildStack(activeItems);
+        }
+      }, delay);
+    });
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        tabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        const cat = tab.dataset.category;
+        activeItems = cat === "all" ? [...MENU_DISHES] : MENU_DISHES.filter((d) => d.category === cat);
+        buildStack(activeItems);
+      });
+    });
+
+    document.getElementById("replaySwapBtn").addEventListener("click", () => {
+      buildStack(activeItems);
+    });
+
+    buildStack(activeItems);
+  </script>
+  <script src="typewriter.js" defer></script>
+</body>
+</html>
+
