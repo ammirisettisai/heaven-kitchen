@@ -57,9 +57,38 @@
       width: auto; min-width: 78px; height: 30px; padding: 0 12px; border-radius: 999px;
       background: var(--green-deep); border-color: var(--gold-light); color: var(--gold-light);
     }
+
+    /* Candlelight Radial Sheen & 3D Tilt */
+    .candle-tilt {
+      --sheen-x: 50%;
+      --sheen-y: 50%;
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      position: relative;
+      transform: perspective(1200px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+      transition: transform 0.22s var(--ease-page);
+      will-change: transform;
+    }
+    .candle-tilt::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(360px circle at var(--sheen-x) var(--sheen-y), rgba(216, 184, 120, 0.18), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 8;
+    }
+    .candle-tilt:hover::before {
+      opacity: 1;
+    }
+
     @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
       .hk-cursor-dot, .hk-cursor-ring { display: none !important; }
       .reveal-on-scroll { opacity: 1 !important; transform: none !important; }
+      .candle-tilt { transform: none !important; }
+      .candle-tilt::before { display: none !important; }
     }
 
     .reveal-on-scroll { opacity: 0; transform: translateY(26px); transition: opacity 0.75s var(--ease-page), transform 0.75s var(--ease-page); }
@@ -134,7 +163,8 @@
     .stat-num { font-family: var(--font-serif); font-size: 2.1rem; font-weight: 600; color: var(--gold); line-height: 1.1; }
     .stat-label { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-top: 0.35rem; }
     .story-visual { border-radius: 24px; overflow: hidden; border: 1px solid rgba(197, 160, 89, 0.35); box-shadow: 0 24px 55px rgba(27, 48, 34, 0.14); }
-    .story-visual img { width: 100%; height: 460px; object-fit: cover; display: block; }
+    .story-visual img { width: 100%; height: 460px; object-fit: cover; display: block; transition: transform 0.8s var(--ease-page); }
+    .story-visual:hover img { transform: scale(1.04); }
 
     /* Book Page-Turn Dish Menu */
     .menu-section { background: var(--cream-soft); }
@@ -212,7 +242,7 @@
     .page-btn.primary:hover { background: var(--green-forest); }
     .page-indicator { font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; color: var(--text-muted); }
 
-    /* New: Interactive Evening Pairing & Mood Selector */
+    /* Interactive Evening Pairing & Mood Selector */
     .pairing-section { background: var(--green-deep); color: var(--ivory-bg); }
     .pairing-section .section-title { color: var(--ivory-bg); }
     .mood-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 2rem 0 2.5rem; }
@@ -238,8 +268,9 @@
       background: var(--cream-card); border: 1px solid rgba(197, 160, 89, 0.3); border-radius: 22px;
       overflow: hidden; display: flex; flex-direction: column; transition: transform 0.45s var(--ease-page), box-shadow 0.45s;
     }
-    .special-page-card:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(27, 48, 34, 0.12); }
-    .special-page-card img { width: 100%; height: 230px; object-fit: cover; }
+    .special-page-card:hover { box-shadow: 0 24px 50px rgba(27, 48, 34, 0.14); }
+    .special-page-card img { width: 100%; height: 230px; object-fit: cover; transition: transform 0.7s var(--ease-page); }
+    .special-page-card:hover img { transform: scale(1.05); }
     .special-page-body { padding: 1.75rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
     .special-page-body h3 { font-family: var(--font-serif); font-size: 1.75rem; color: var(--green-deep); margin: 0.35rem 0 0.75rem; }
     .special-page-body p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1.5rem; }
@@ -331,13 +362,13 @@
         <h2 class="section-title">Rooted in <em>Quiet Craft</em></h2>
         <p class="story-quote">“Every plate is an invitation to slow down—where heirloom harvest, live ember, and botanical aroma meet in stillness.”</p>
         <p style="color:var(--text-muted);">At Heaven Kitchen, each course begins with morning market ingredients, cold-pressed herbal oils, and slow wood-fired technique designed for unhurried evenings.</p>
-        <div class="stats-grid">
-          <div class="stat-box"><div class="stat-num">07</div><div class="stat-label">Tasting Courses</div></div>
-          <div class="stat-box"><div class="stat-num">100%</div><div class="stat-label">Seasonal Sourcing</div></div>
-          <div class="stat-box"><div class="stat-num">12+</div><div class="stat-label">House Elixirs</div></div>
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-box"><div class="stat-num" data-target="7" data-pad="2">07</div><div class="stat-label">Tasting Courses</div></div>
+          <div class="stat-box"><div class="stat-num" data-target="100" data-suffix="%">100%</div><div class="stat-label">Seasonal Sourcing</div></div>
+          <div class="stat-box"><div class="stat-num" data-target="12" data-suffix="+">12+</div><div class="stat-label">House Elixirs</div></div>
         </div>
       </div>
-      <div class="story-visual reveal-on-scroll">
+      <div class="story-visual candle-tilt reveal-on-scroll" data-cursor-label="Dining">
         <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=80" alt="Heaven Kitchen Dining Room & Plating" />
       </div>
     </div>
@@ -349,7 +380,7 @@
       <div class="menu-header reveal-on-scroll">
         <span class="eyebrow">Illustrated Tasting Book</span>
         <h2 class="section-title">Signature <em>Dish Pages</em></h2>
-        <p>Turn pages like a menu book to browse dish photography, ingredients, and tasting notes by course.</p>
+        <p>Turn pages with buttons, arrow keys, or swipe to browse dish photography, ingredients, and tasting notes.</p>
       </div>
 
       <div class="menu-tabs reveal-on-scroll" id="menuTabs">
@@ -361,7 +392,7 @@
       </div>
 
       <div class="book-stage reveal-on-scroll">
-        <div class="menu-book" id="menuBook">
+        <div class="menu-book candle-tilt" id="menuBook">
           <div class="book-page book-page-left" data-cursor-label="Flip">
             <div class="dish-photo-frame" id="leftPageContent">
               <img id="bookDishImg" src="" alt="" />
@@ -398,7 +429,7 @@
     </div>
   </section>
 
-  <!-- New Feature: Interactive Mood & Elixir Pairing Finder -->
+  <!-- Interactive Evening Pairing & Mood Selector -->
   <section class="pairing-section" id="pairings">
     <div class="container">
       <div class="menu-header reveal-on-scroll">
@@ -414,7 +445,7 @@
         <button type="button" class="mood-pill" data-mood="sweet">Floral &amp; Serene</button>
       </div>
 
-      <div class="pairing-card reveal-on-scroll" id="pairingCard">
+      <div class="pairing-card candle-tilt reveal-on-scroll" id="pairingCard">
         <img id="pairingImg" src="" alt="" />
         <div>
           <span class="page-eyebrow" id="pairingMoodLabel">Candlelit &amp; Rich</span>
@@ -436,7 +467,7 @@
       </div>
 
       <div class="specials-grid">
-        <article class="special-page-card reveal-on-scroll" data-cursor-label="View">
+        <article class="special-page-card candle-tilt reveal-on-scroll" data-cursor-label="View">
           <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80" alt="7-Course Harvest Tasting" />
           <div class="special-page-body">
             <div>
@@ -448,7 +479,7 @@
           </div>
         </article>
 
-        <article class="special-page-card reveal-on-scroll" data-cursor-label="View">
+        <article class="special-page-card candle-tilt reveal-on-scroll" data-cursor-label="View">
           <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80" alt="Wood-Fired Hearth Specials" />
           <div class="special-page-body">
             <div>
@@ -460,7 +491,7 @@
           </div>
         </article>
 
-        <article class="special-page-card reveal-on-scroll" data-cursor-label="View">
+        <article class="special-page-card candle-tilt reveal-on-scroll" data-cursor-label="View">
           <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80" alt="Botanical Elixirs & Desserts" />
           <div class="special-page-body">
             <div>
@@ -651,6 +682,7 @@
     let currentPage = 0;
     let flipping = false;
 
+    const menuBookEl = document.getElementById("menuBook");
     const leftContent = document.getElementById("leftPageContent");
     const rightContent = document.getElementById("rightPageContent");
     const turningLeaf = document.getElementById("turningLeaf");
@@ -711,6 +743,24 @@
     document.getElementById("prevPageBtn").addEventListener("click", () => turnToPage(currentPage - 1, "prev"));
     leftContent.addEventListener("click", () => turnToPage(currentPage + 1, "next"));
 
+    // Keyboard & Touch Swipe for Dish Book
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) return;
+      if (e.key === "ArrowRight") turnToPage(currentPage + 1, "next");
+      if (e.key === "ArrowLeft") turnToPage(currentPage - 1, "prev");
+    });
+
+    let touchStartX = 0;
+    menuBookEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    menuBookEl.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 48) {
+        turnToPage(currentPage + (dx < 0 ? 1 : -1), dx < 0 ? "next" : "prev");
+      }
+    }, { passive: true });
+
     document.querySelectorAll(".menu-tab").forEach((tab) => {
       tab.addEventListener("click", () => {
         document.querySelectorAll(".menu-tab").forEach((t) => t.classList.remove("active"));
@@ -760,7 +810,7 @@
       e.target.reset();
     });
 
-    // Scroll Progress, Hero Parallax, Floating Pill & Reveals
+    // Scroll Progress, Hero Parallax, Floating Pill, Reveals & Stats Counter
     const scrollProgress = document.getElementById("scrollProgress");
     const scrollPill = document.getElementById("scrollPill");
     const heroSection = document.getElementById("heroSection");
@@ -783,6 +833,39 @@
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
+    function animateStat(el) {
+      const target = Number(el.dataset.target || 0);
+      const pad = Number(el.dataset.pad || 0);
+      const suffix = el.dataset.suffix || "";
+      if (reducedMotion || !target) {
+        el.textContent = String(target).padStart(pad, "0") + suffix;
+        return;
+      }
+      const start = performance.now();
+      const duration = 900;
+      function frame(now) {
+        const t = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - t, 3);
+        const val = Math.round(eased * target);
+        el.textContent = String(val).padStart(pad, "0") + suffix;
+        if (t < 1) requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    }
+
+    const statsGrid = document.getElementById("statsGrid");
+    if (statsGrid) {
+      const statObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.querySelectorAll(".stat-num").forEach(animateStat);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      statObserver.observe(statsGrid);
+    }
+
     const revealObserver = new IntersectionObserver(
       (entries, obs) => {
         entries.forEach((entry, i) => {
@@ -796,7 +879,7 @@
     );
     document.querySelectorAll(".reveal-on-scroll").forEach((el) => revealObserver.observe(el));
 
-    // Smooth Gold Cursor
+    // Smooth Gold Cursor & Candlelight Tilt
     const canUseCustomCursor = window.matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion;
     if (canUseCustomCursor) {
       const dot = document.getElementById("cursorDot");
@@ -826,6 +909,24 @@
         el.addEventListener("mouseleave", () => {
           ring.textContent = "";
           document.body.classList.remove("hk-cursor-hover", "hk-cursor-pill");
+        });
+      });
+
+      document.querySelectorAll(".candle-tilt").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const rotY = (px - 0.5) * 4;
+          const rotX = (0.5 - py) * 4;
+          card.style.setProperty("--tilt-x", `${rotX.toFixed(2)}deg`);
+          card.style.setProperty("--tilt-y", `${rotY.toFixed(2)}deg`);
+          card.style.setProperty("--sheen-x", `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty("--sheen-y", `${(py * 100).toFixed(1)}%`);
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.setProperty("--tilt-x", "0deg");
+          card.style.setProperty("--tilt-y", "0deg");
         });
       });
 
